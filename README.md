@@ -7,9 +7,21 @@ It adds **Open WebUI** to Pi's `/login` screen, securely stores the selected ser
 
 ## Install
 
+Install the package with Pi, not with `npm install`:
+
 ```bash
 pi install npm:@ooo-razum/pi-open-webui
 ```
+
+`npm install @ooo-razum/pi-open-webui` only places the package in the current project's `node_modules`; it does not register the extension with Pi.
+
+Verify that Pi sees the package:
+
+```bash
+pi list
+```
+
+Restart Pi after installation, or run `/reload` in an existing Pi session.
 
 You can also test a Git checkout without installing it permanently:
 
@@ -17,22 +29,51 @@ You can also test a Git checkout without installing it permanently:
 pi -e ./pi-open-webui
 ```
 
-## Connect
+## Authorize Open WebUI with `/login`
 
-In Pi, run:
+### Before you begin
+
+You need an Open WebUI API token. In Open WebUI, open **Settings → Account → API Keys** and create a token. If the API Keys section is missing, an Open WebUI administrator must enable API keys globally and grant the API Keys permission to your user or group.
+
+### Interactive setup
+
+1. Start Pi.
+2. Enter:
+
+   ```text
+   /login
+   ```
+
+3. Select **Sign in with an API key**.
+4. Select **Open WebUI** from the provider list.
+5. At **Open WebUI URL**, enter the address of your server, for example:
+
+   ```text
+   https://webui.example.com
+   ```
+
+   The RAZUM deployment example is `https://webui.razum.tools`.
+
+6. At **Open WebUI API token**, paste the token created in Open WebUI. This is a masked secret field.
+7. Wait for the confirmation message:
+
+   ```text
+   Connected to Open WebUI. Found N models.
+   ```
+
+You can also open this provider directly:
 
 ```text
 /login open-webui
 ```
 
-Enter:
+After authorization, run `/model`, search for `open-webui`, and select one of your models. The extension validates credentials through `/api/models` and refreshes the model catalog automatically.
 
-1. Your Open WebUI server URL, for example `https://webui.example.com`.
-2. Your Open WebUI API token.
+Pi stores the server URL and token in `~/.pi/agent/auth.json`. The token is never included in this npm package. Use `/logout open-webui` to remove the saved credentials.
 
-The extension validates the connection using Open WebUI's `/api/models` endpoint. After login, open `/model` and select a model under the `open-webui` provider.
+### Linux note
 
-The server URL and token are stored by Pi in `~/.pi/agent/auth.json`. The token is entered through Pi's masked secret prompt and is never part of this package.
+Install and run Pi as the same operating-system user. Avoid `sudo pi install ...`, otherwise the package and credentials are stored under root instead of your normal user account.
 
 ## Environment variables
 
@@ -66,6 +107,31 @@ The provider:
 - reads context/output limits and modality metadata when available;
 - caches the last successful catalog through Pi's model store;
 - refreshes the catalog after login and when Pi refreshes model providers.
+
+## Troubleshooting
+
+### Open WebUI does not appear in `/login`
+
+Confirm that the package was installed through Pi:
+
+```bash
+pi list
+pi install npm:@ooo-razum/pi-open-webui
+```
+
+Then restart Pi or run `/reload`. Check `pi --version`; Pi `0.84.4` or newer is recommended.
+
+### `pi update` says “No matching package found”
+
+The package was likely installed with `npm install` instead of `pi install`. Register it first:
+
+```bash
+pi install npm:@ooo-razum/pi-open-webui
+```
+
+### Authentication returns 401
+
+Create a new API token in Open WebUI and repeat `/login open-webui`. The connection credential configured under Open WebUI's **Admin → Connections** is an upstream-provider credential and is not an Open WebUI user API token.
 
 ## Remove credentials or package
 
