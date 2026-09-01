@@ -5,10 +5,7 @@ import {
   type ProviderAuthInteraction,
   type RefreshModelsContext,
 } from "@earendil-works/pi-ai";
-import {
-  stream as streamOpenAICompletions,
-  streamSimple as streamSimpleOpenAICompletions,
-} from "@earendil-works/pi-ai/api/openai-completions";
+import { openAICompletionsApi } from "@earendil-works/pi-ai/compat";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 export const PROVIDER_ID = "open-webui";
@@ -252,10 +249,7 @@ export function createOpenWebUIProvider() {
       },
     },
     fetchModels,
-    api: {
-      stream: streamOpenAICompletions,
-      streamSimple: streamSimpleOpenAICompletions,
-    },
+    api: openAICompletionsApi(),
   });
 }
 

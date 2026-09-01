@@ -1,6 +1,6 @@
 {
   "name": "@ooo-razum/pi-open-webui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dynamic Open WebUI model provider for the Pi coding agent with interactive /login setup, by RAZUM.",
   "type": "module",
   "license": "MIT",
