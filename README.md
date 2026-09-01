@@ -1,5 +1,7 @@
 # @razum/pi-open-webui
 
+**A [RAZUM](https://razum.group/) open-source package.**
+
 Dynamic [Open WebUI](https://openwebui.com/) model provider for the Pi coding agent.
 It adds **Open WebUI** to Pi's `/login` screen, securely stores the selected server and API token, and discovers every model available to that account.
 
@@ -88,6 +90,12 @@ npm run pack:check
 
 Pi extensions execute with the user's full system permissions. Review package source before installing. Never commit Open WebUI tokens to source control, package files, examples, or issue reports.
 
+## About RAZUM
+
+Built and maintained by [RAZUM](https://razum.group/).
+
+**Author:** Semenchul Alexandr — [semenchuk@razum.life](mailto:semenchuk@razum.life)
+
 ## License
 
-MIT
+MIT © Semenchul Alexandr / RAZUM
