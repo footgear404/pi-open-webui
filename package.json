@@ -1,5 +1,5 @@
 {
-  "name": "@razum/pi-open-webui",
+  "name": "@ooo-razum/pi-open-webui",
   "version": "0.1.0",
   "description": "Dynamic Open WebUI model provider for the Pi coding agent with interactive /login setup, by RAZUM.",
   "type": "module",

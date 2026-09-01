@@ -1,4 +1,4 @@
-# @razum/pi-open-webui
+# @ooo-razum/pi-open-webui
 
 **A [RAZUM](https://razum.group/) open-source package.**
 
@@ -8,7 +8,7 @@ It adds **Open WebUI** to Pi's `/login` screen, securely stores the selected ser
 ## Install
 
 ```bash
-pi install npm:@razum/pi-open-webui
+pi install npm:@ooo-razum/pi-open-webui
 ```
 
 You can also test a Git checkout without installing it permanently:
@@ -74,7 +74,7 @@ The provider:
 ```
 
 ```bash
-pi remove npm:@razum/pi-open-webui
+pi remove npm:@ooo-razum/pi-open-webui
 ```
 
 ## Development
