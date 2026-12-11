@@ -108,6 +108,25 @@ The provider:
 - caches the last successful catalog through Pi's model store;
 - refreshes the catalog after login and when Pi refreshes model providers.
 
+## Thinking levels
+
+Models are marked as reasoning when their ID looks like a thinking model
+(`qwen3`, `deepseek-r1`, `gpt-5`, `o3`, …), so Pi renders their
+`reasoning_content` stream. For the Qwen3 family the provider also sends
+`reasoning_effort`, mapped to the values DashScope and vLLM accept:
+
+| Pi level | Sent as |
+|---|---|
+| off | `none` |
+| low | `low` |
+| medium | `medium` |
+| high / xhigh | `xhigh` |
+
+`minimal` and `max` are hidden because those servers reject them. If a model is
+missing from the built-in detection, add `reasoning`, `compat`
+(`supportsReasoningEffort`) and `thinkingLevelMap` for it with Pi's
+`modelOverrides` in `~/.pi/agent/models.json` instead of patching this package.
+
 ## Troubleshooting
 
 ### Open WebUI does not appear in `/login`

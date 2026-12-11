@@ -62,3 +62,26 @@ test("maps and deduplicates Open WebUI models", () => {
   assert.equal(local.maxTokens, 16_384);
   assert.deepEqual(local.input, ["text"]);
 });
+
+test("maps Qwen3 thinking to the reasoning_effort levels its servers accept", () => {
+  const [exp, plain] = mapOpenWebUIModels(
+    { data: [{ id: "qwen3.8-exp" }, { id: "llama-3.1-8b" }] },
+    "https://webui.example.com/api",
+  );
+
+  assert.equal(exp.reasoning, true);
+  assert.equal(exp.compat?.supportsReasoningEffort, true);
+  assert.deepEqual(exp.thinkingLevelMap, {
+    off: "none",
+    minimal: null,
+    low: "low",
+    medium: "medium",
+    high: "xhigh",
+    xhigh: "xhigh",
+    max: null,
+  });
+
+  assert.equal(plain.reasoning, false);
+  assert.equal(plain.compat?.supportsReasoningEffort, false);
+  assert.equal(plain.thinkingLevelMap, undefined);
+});

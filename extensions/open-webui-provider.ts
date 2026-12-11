@@ -85,7 +85,24 @@ function supportsImages(model: OpenWebUIModel, id: string): boolean {
 }
 
 function supportsReasoning(id: string): boolean {
-  return /(reasoning|deep-research|deepseek-r1|(?:^|[./])o[134](?:-|$)|gpt-5|claude-(?:sonnet|opus)-4|glm-5|gemini-(?:2\.5-pro|3)|grok-4)/i.test(id);
+  return /(reasoning|deep-research|deepseek-r1|qwen3|(?:^|[./])o[134](?:-|$)|gpt-5|claude-(?:sonnet|opus)-4|glm-5|gemini-(?:2\.5-pro|3)|grok-4)/i.test(id);
+}
+
+// DashScope and vLLM serve the Qwen3 family with reasoning_effort, and reject
+// any value outside none|low|medium|xhigh ("minimal" and "high" are 400s).
+// Map Pi's levels onto that accepted set so the request never fails.
+const QWEN3_THINKING_LEVEL_MAP = {
+  off: "none",
+  minimal: null,
+  low: "low",
+  medium: "medium",
+  high: "xhigh",
+  xhigh: "xhigh",
+  max: null,
+} as const;
+
+function isQwen3Reasoning(id: string): boolean {
+  return /(^|[./])qwen3/i.test(id);
 }
 
 export function mapOpenWebUIModels(
@@ -102,13 +119,15 @@ export function mapOpenWebUIModels(
   return [...unique.values()].map((model) => {
     const id = model.id as string;
     const metadata = model.info?.meta;
+    const reasoning = supportsReasoning(id);
+    const qwen3 = reasoning && isQwen3Reasoning(id);
     return {
       id,
       name: typeof model.name === "string" && model.name.length > 0 ? model.name : id,
       api: "openai-completions",
       provider: PROVIDER_ID,
       baseUrl,
-      reasoning: supportsReasoning(id),
+      reasoning,
       input: supportsImages(model, id) ? ["text", "image"] : ["text"],
       contextWindow: positiveInteger(model.context_length ?? metadata?.context_length, DEFAULT_CONTEXT_WINDOW),
       maxTokens: positiveInteger(
@@ -116,9 +135,10 @@ export function mapOpenWebUIModels(
         DEFAULT_MAX_TOKENS,
       ),
       cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+      ...(qwen3 ? { thinkingLevelMap: QWEN3_THINKING_LEVEL_MAP } : {}),
       compat: {
         supportsDeveloperRole: false,
-        supportsReasoningEffort: false,
+        supportsReasoningEffort: qwen3,
         maxTokensField: "max_tokens",
       },
     };
